@@ -14,6 +14,11 @@ def calculate_valuation(base_price: Decimal, mileage: int, year: int) -> Decimal
         raise ValueError("Invalid mileage")
 
     valuation = base_price
+
+    # Reject negative base prices so a invalid valudation isnt returned.
+    if base_price < Decimal("0"):
+        logging.error("Base price below zero.")
+        raise ValueError("Invalid base price")
     
     # Boundary rule: If vehicle is older than 2010, a 50% penalty is applied.    
     if year < 2010:
