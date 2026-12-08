@@ -49,6 +49,12 @@ def test_edge_zero_base_price():
     actual = calculate_valuation(Decimal("0"), 25000, 2020)
     assert actual == Decimal("0.00")
 
+# Invalid input: negative base price should raise ValueError
+def test_invalid_negative_base_price():
+    with pytest.raises(ValueError, match="Invalid base price"):
+        calculate_valuation(Decimal("-100"), 20000, 2020)
+
+
 
 # Fleet integration: checks valuate_fleet adds up normal and 10%-reduced cars properly
 def test_integration_fleet_valuation():

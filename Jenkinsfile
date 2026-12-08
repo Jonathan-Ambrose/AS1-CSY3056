@@ -13,6 +13,14 @@ pipeline {
                 bat 'python -m pytest tests/'
             }
         }
+
+        // Runs Security static analysis on the code before packing the release artifact.
+        stage('Security Check') {
+            steps {
+                bat 'python -m bandit -r src/'
+            }
+        }
+
         // Prepares the release artifact by zipping the source code into a dist folder
         stage('Package Release') {
             steps {
